@@ -1,0 +1,51 @@
+# Malstream-Lite .gitignore
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Uploads e Samples (NON committare malware!)
+uploads/*
+!uploads/.gitkeep
+samples/*
+!samples/.gitkeep
+
+# Regole custom (opzionale)
+rules/*.yar
+!rules/.gitkeep
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Environment
+.env
+.env.local
+
+# Redis
+dump.rdb

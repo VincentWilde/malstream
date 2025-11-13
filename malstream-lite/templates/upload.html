@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Upload File - Malstream-Lite{% endblock %}
+
+{% block content %}
+<div class="upload-page">
+    <h2>Upload e Scansione File</h2>
+
+    <div class="upload-form-container">
+        <form id="uploadForm" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="fileInput">Seleziona un file da analizzare:</label>
+                <input type="file" id="fileInput" name="file" required>
+                <p class="help-text">Formati supportati: exe, dll, bin, elf, apk, zip, pdf, doc, ecc.</p>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Carica e Scansiona</button>
+        </form>
+
+        <div id="uploadProgress" style="display: none;">
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+            <p>Analisi in corso...</p>
+        </div>
+
+        <div id="uploadResult" style="display: none;">
+            <div class="alert"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById('uploadForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const fileInput = document.getElementById('fileInput');
+    const file = fileInput.files[0];
+
+    if (!file) {
+        alert('Seleziona un file');
+        return;
+    }
+
+    // Mostra progress
+    document.getElementById('uploadProgress').style.display = 'block';
+    document.getElementById('uploadResult').style.display = 'none';
+
+    const formData = new FormData();
+    formData.append('file', file);
+
+    try {
+        const response = await fetch('/upload', {
+            method: 'POST',
+            body: formData
+        });
+
+        const result = await response.json();
+
+        // Nascondi progress
+        document.getElementById('uploadProgress').style.display = 'none';
+
+        // Mostra risultato
+        const resultDiv = document.getElementById('uploadResult');
+        const alertDiv = resultDiv.querySelector('.alert');
+
+        if (response.ok) {
+            alertDiv.className = 'alert alert-success';
+            alertDiv.textContent = result.message + ' - ' + result.matches + ' match trovati';
+            resultDiv.style.display = 'block';
+
+            // Redirect dopo 2 secondi
+            setTimeout(() => {
+                window.location.href = result.redirect;
+            }, 2000);
+        } else {
+            alertDiv.className = 'alert alert-error';
+            alertDiv.textContent = 'Errore: ' + result.error;
+            resultDiv.style.display = 'block';
+        }
+
+    } catch (error) {
+        document.getElementById('uploadProgress').style.display = 'none';
+        const resultDiv = document.getElementById('uploadResult');
+        const alertDiv = resultDiv.querySelector('.alert');
+        alertDiv.className = 'alert alert-error';
+        alertDiv.textContent = 'Errore durante l\'upload: ' + error.message;
+        resultDiv.style.display = 'block';
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Malstream-Lite{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <h2>Dashboard</h2>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>{{ stats.total_samples }}</h3>
+            <p>Samples Totali</p>
+        </div>
+        <div class="stat-card">
+            <h3>{{ stats.total_rules }}</h3>
+            <p>Regole Yara</p>
+        </div>
+        <div class="stat-card">
+            <h3>{{ stats.total_matches }}</h3>
+            <p>Match Rilevati</p>
+        </div>
+    </div>
+
+    <div class="recent-samples">
+        <h3>Samples Recenti</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Filename</th>
+                    <th>MD5</th>
+                    <th>Status</th>
+                    <th>Matches</th>
+                    <th>Data Upload</th>
+                    <th>Azioni</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for sample in stats.recent_samples %}
+                <tr>
+                    <td>{{ sample.filename }}</td>
+                    <td><code>{{ sample.md5[:16] }}...</code></td>
+                    <td><span class="status status-{{ sample.status }}">{{ sample.status }}</span></td>
+                    <td>{{ sample.matches.count() }}</td>
+                    <td>{{ sample.uploaded_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                    <td>
+                        <a href="/results/{{ sample.id }}" class="btn btn-sm">Dettagli</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

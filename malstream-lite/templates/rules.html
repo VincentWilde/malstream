@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Regole Yara - Malstream-Lite{% endblock %}
+
+{% block content %}
+<div class="rules-page">
+    <h2>Regole Yara</h2>
+
+    <div class="rules-list">
+        <table>
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Categoria</th>
+                    <th>Autore</th>
+                    <th>Tags</th>
+                    <th>Status</th>
+                    <th>Matches</th>
+                    <th>Data Creazione</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for rule in rules %}
+                <tr>
+                    <td><strong>{{ rule.name }}</strong></td>
+                    <td>{{ rule.category or 'N/A' }}</td>
+                    <td>{{ rule.author or 'N/A' }}</td>
+                    <td>
+                        {% if rule.tags %}
+                            {% for tag in rule.tags.split(',') %}
+                                <span class="tag">{{ tag }}</span>
+                            {% endfor %}
+                        {% endif %}
+                    </td>
+                    <td>
+                        <span class="status status-{{ 'enabled' if rule.enabled else 'disabled' }}">
+                            {{ 'Attiva' if rule.enabled else 'Disattivata' }}
+                        </span>
+                    </td>
+                    <td>{{ rule.matches.count() }}</td>
+                    <td>{{ rule.created_at.strftime('%Y-%m-%d') }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

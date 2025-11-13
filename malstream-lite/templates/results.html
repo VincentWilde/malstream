@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Risultati - {{ sample.filename }} - Malstream-Lite{% endblock %}
+
+{% block content %}
+<div class="results-page">
+    <h2>Risultati Scansione</h2>
+
+    <div class="sample-info">
+        <h3>Informazioni Sample</h3>
+        <table class="info-table">
+            <tr>
+                <th>Filename:</th>
+                <td>{{ sample.filename }}</td>
+            </tr>
+            <tr>
+                <th>MD5:</th>
+                <td><code>{{ sample.md5 }}</code></td>
+            </tr>
+            <tr>
+                <th>SHA1:</th>
+                <td><code>{{ sample.sha1 }}</code></td>
+            </tr>
+            <tr>
+                <th>SHA256:</th>
+                <td><code>{{ sample.sha256 }}</code></td>
+            </tr>
+            <tr>
+                <th>Dimensione:</th>
+                <td>{{ "%.2f"|format(sample.size / 1024) }} KB</td>
+            </tr>
+            <tr>
+                <th>Tipo:</th>
+                <td>{{ sample.file_type }}</td>
+            </tr>
+            <tr>
+                <th>Status:</th>
+                <td><span class="status status-{{ sample.status }}">{{ sample.status }}</span></td>
+            </tr>
+            <tr>
+                <th>Data Upload:</th>
+                <td>{{ sample.uploaded_at.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+            </tr>
+            <tr>
+                <th>Data Scansione:</th>
+                <td>{{ sample.scanned_at.strftime('%Y-%m-%d %H:%M:%S') if sample.scanned_at else 'N/A' }}</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="matches-section">
+        <h3>Regole Yara Matchate ({{ matches|length }})</h3>
+
+        {% if matches %}
+            {% for match in matches %}
+            <div class="match-card">
+                <h4>{{ match.rule_name }}</h4>
+                <div class="match-details">
+                    <p><strong>Match ID:</strong> {{ match.id }}</p>
+                    <p><strong>Data Match:</strong> {{ match.matched_at.strftime('%Y-%m-%d %H:%M:%S') }}</p>
+
+                    {% if match.matched_strings %}
+                    <details>
+                        <summary>Stringhe Matchate</summary>
+                        <pre>{{ match.matched_strings }}</pre>
+                    </details>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="alert alert-info">
+                Nessun match trovato per questo sample.
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="actions">
+        <a href="/samples" class="btn">← Torna alla lista</a>
+        <a href="/upload" class="btn btn-primary">Carica altro file</a>
+    </div>
+</div>
+{% endblock %}

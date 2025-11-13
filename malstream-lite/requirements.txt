@@ -1,0 +1,30 @@
+# Malstream-Lite - Dipendenze Python
+# Installare con: pip install -r requirements.txt
+
+# Framework Web
+Flask==3.0.0
+Flask-SQLAlchemy==3.1.1
+Flask-CORS==4.0.0
+
+# Database
+SQLAlchemy==2.0.23
+
+# Scanning
+yara-python==4.5.0
+
+# Analisi File
+pefile==2023.2.7
+python-magic==0.4.27
+
+# Task Queue (Fase 4)
+rq==1.15.1
+redis==5.0.1
+
+# Scheduler (Fase 5)
+APScheduler==3.10.4
+
+# HTTP Client per connettori
+requests==2.31.0
+
+# Utilità
+python-dateutil==2.8.2
